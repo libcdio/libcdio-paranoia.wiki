@@ -4,4 +4,5 @@ If you are encountering any issues, please note your current drive firmware, the
 |Vendor| Model | Release | Recommended Firmware | Features | cd-paranoia options |
 |------| ----- |---------|--------- | ------- | ------------------- |
 |ASUS  | BW-16D1HT | 1.01 | >= 3.10 | Cache can be defeated with updated firmware versions. Older firmware versions are known to suffer issues (it is unknown exactly which ones).  | - |
-|HL-DT-ST| DVDRAM GH24NS90 |IN01 | Cache cannot be defeated. Accurate Rips still work | - |
+|LG (HL-DT-ST)| DVDRAM GH24NS90 |IN01 | |Cache cannot be defeated. Accurate Rips still work | - |
+|LG (HL-DT-ST)| DVDRAM GH24NSD1 |LG00 | |Cache cannot be defeated | - |
