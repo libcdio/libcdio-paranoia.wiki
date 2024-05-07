@@ -11,8 +11,11 @@
 - [Make Doxygen documentation](#make-doxygen-documentation)
 
 <!-- markdown-toc end -->
-# Let people know of a pending release, e.g. libcdio-devel@gnu.org;
-  no major changes before release, please
+# Let people know.of a pending release,
+
+For example mailto:libcdio-devel@gnu.org;
+
+No major changes before release, please.
 
 # Set version
 
