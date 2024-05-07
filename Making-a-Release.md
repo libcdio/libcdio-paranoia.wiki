@@ -1,17 +1,17 @@
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
-- [Let people know of a pending release, e.g. libcdio-devel@gnu.org;](#let-people-know-of-a-pending-release-eg-libcdio-develgnuorg)
+- [Let people know.of a pending release](#let-people-knowof-a-pending-release)
 - [Set version](#set-version)
-- [test](#test)
+- [Test](#test)
 - [Build tarball](#build-tarball)
 - [Update News](#update-news)
 - [Build](#build)
-- [Update release](#update-release)
 - [Make Doxygen documentation](#make-doxygen-documentation)
+- [Update release](#update-release)
 
 <!-- markdown-toc end -->
-# Let people know.of a pending release,
+# Let people know.of a pending release
 
 For example mailto:libcdio-devel@gnu.org;
 
@@ -24,17 +24,31 @@ go over `configure.ac` and bump version if necessary
 ```
   export RELEASE_NUM=2.0.2  # what it says in configure.ac
   export PARANOIA_VERSION_STR=10.2 # what it says in configure.ac
-  LIBCDIO_PARANOIA_VERSION=${PARANOIA_VERSION_STR}+0.${RELEASE_NUM}
+  export LIBCDIO_PARANOIA_VERSION=${PARANOIA_VERSION_STR}+0.${RELEASE_NUM}
 ```
 
-# test
+Then:
 
-test on lots of platforms; sourceforge compile farm, for example
+```
+ $ git commit -m"Get ready for release $LIBCDIO_PARANOIA_VERSION" .
+```
+
+# Test
+
+```
+ $ make check
+```
+
+Check CircleCI.
+
+Test on Windows
+
+Test on lots of platforms; sourceforge compile farm, for example.
 
 # Build tarball
 
 ```
-make distcheck
+ $ make distcheck
 ```
 
 should work.
@@ -46,24 +60,21 @@ Go over Changelog and add NEWS. Update date of release.
 # Build
 
 ```
-	autogen.sh && make && make check
+ $ bash ./autogen.sh && make && make check
 ```
 
-```
-  git commit -m"Get ready for release release-${LIBCDIO_PARANOIA_VERSION}" .
-  ```
-
-# Update release
-
-https://github.com/rocky/libcdio-paranoia/releases
 
 # Make Doxygen documentation
 
 ```
-  cd doc/doxygen; ./run_doxygen
+ $ cd doc/doxygen && ./run_doxygen
 ```
 
 Remove any errors.
+
+# Update release
+
+https://github.com/rocky/libcdio-paranoia/releases
 
 - Make sure sources are current and checked in:
     git pull
