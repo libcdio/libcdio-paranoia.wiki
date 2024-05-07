@@ -1,3 +1,16 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [Let people know of a pending release, e.g. libcdio-devel@gnu.org;](#let-people-know-of-a-pending-release-eg-libcdio-develgnuorg)
+- [Set version](#set-version)
+- [test](#test)
+- [Build tarball](#build-tarball)
+- [Update News](#update-news)
+- [Build](#build)
+- [Update release](#update-release)
+- [Make Doxygen documentation](#make-doxygen-documentation)
+
+<!-- markdown-toc end -->
 # Let people know of a pending release, e.g. libcdio-devel@gnu.org;
   no major changes before release, please
 
