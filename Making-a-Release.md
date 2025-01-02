@@ -1,7 +1,7 @@
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
-- [Let people know.of a pending release](#let-people-knowof-a-pending-release)
+- [Let people know of a pending release](#let-people-knowof-a-pending-release)
 - [Set version](#set-version)
 - [Test](#test)
 - [Build tarball](#build-tarball)
@@ -11,7 +11,7 @@
 - [Update release](#update-release)
 
 <!-- markdown-toc end -->
-# Let people know.of a pending release
+# Let people know of a pending release
 
 For example mailto:libcdio-devel@gnu.org;
 
@@ -24,7 +24,7 @@ go over `configure.ac` and bump version if necessary
 ```
   export RELEASE_NUM=2.0.2  # what it says in configure.ac
   export PARANOIA_VERSION_STR=10.2 # what it says in configure.ac
-  export LIBCDIO_PARANOIA_VERSION=${PARANOIA_VERSION_STR}+0.${RELEASE_NUM}
+  export LIBCDIO_PARANOIA_VERSION=${PARANOIA_VERSION_STR}+${RELEASE_NUM}
 ```
 
 Then:
@@ -67,14 +67,34 @@ Go over Changelog and add NEWS. Update date of release.
 # Make Doxygen documentation
 
 ```
- $ cd doc/doxygen && ./run_doxygen
+ $ (cd doc/doxygen && ./run_doxygen)
 ```
 
 Remove any errors.
 
 # Update release
 
+## On github
+
 https://github.com/rocky/libcdio-paranoia/releases
+
+```
+ $ git pull --tags
+```
+
+
+### Check github release
+
+```
+ $ pushd /tmp/
+ $ wget https://github.com/rocky/libcdio-paranoia/releases/download/release-${PARANOIA_VERSION_STR}%2B${RELEASE_NUM}/libcdio-paranoia-${LIBCDIO_PARANOIA_VERSION}.tar.bz2
+ $ tar -xpf libcdio-paranoia-${LIBCDIO_PARANOIA_VERSION}.tar.bz2
+ $ cd libcdio-paranoia-${LIBCDIO_PARANOIA_VERSION}
+ $ ./configure && make && make check
+ $ popd
+```
+
+## For savannah
 
 - Make sure sources are current and checked in:
     git pull
